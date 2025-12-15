@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Arsalan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            /* Changed height and overflow for a scrollable multi-page layout */
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            /* Changed to fixed so it stays on top while scrolling */
+            position: fixed; 
+            width: 100%;
+            z-index: 1000; /* High z-index to ensure visibility */
+            background-color: #121212; /* Add background to cover content underneath */
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .menu-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 30px;
+            height: 2px;
+            background-color: #fff;
+        }
+
+        /* Container for all main sections to push content down from fixed nav */
+        #content-container {
+            padding-top: 80px; /* Adjust based on nav height */
+        }
+
+        /* Styling for each 'page' section */
+        .page-section {
+            display: flex;
+            min-height: calc(100vh - 80px); /* Full viewport height minus nav padding */
+            width: 100%;
+            padding-top: 0; /* Already accounted for in content-container */
+            border-bottom: 1px solid #2a2a2a; /* Visual separator between pages */
+        }
+
+        .hero-image {
+            width: 45%;
+            /* Removed fixed height */
+            background-color: #222;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 100%; /* Ensure it fills the section height */
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .hero-content {
+            width: 55%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 10%; /* Added vertical padding for content safety */
+            background-color: #1a1a1a;
+        }
+
+        .heading-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .line {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.5);
+            flex-grow: 1;
+        }
+
+        h1 {
+            font-size: 6rem;
+            line-height: 1;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        h1 span {
+            display: block;
+        }
+
+        p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        .cta-group {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .btn-explore {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-explore:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-play {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .play-icon {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .play-icon::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 8px solid white;
+            margin-left: 3px;
+        }
+
+        /* Footer styling adjusted for multi-page scroll */
+        .page-indicator {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            z-index: 50; /* Ensure it is visible on its page */
+        }
+        
+        /* Specific page adjustments */
+        /* Page 2: Reverse image and content order */
+        #page-two .hero-image { order: 2; width: 55%; }
+        #page-two .hero-content { order: 1; width: 45%; }
+        
+        /* Page 3: Standard order, different background color for contrast */
+        #page-three .hero-content { background-color: #121212; }
+        
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 900px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                display: none; /* Hide links on small screens, use menu icon */
+            }
+
+            .page-section {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .hero-image,
+            .hero-content,
+            #page-two .hero-image,
+            #page-two .hero-content {
+                width: 100% !important;
+                order: initial !important;
+            }
+
+            .hero-image {
+                height: 50vh;
+            }
+
+            .hero-content {
+                padding: 60px 10%;
+            }
+
+            h1 {
+                font-size: 4rem;
+                margin-bottom: 20px;
+            }
+
+            .page-indicator {
+                position: relative;
+                text-align: right;
+                right: auto;
+                bottom: auto;
+                padding: 20px 30px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Arsalan</div>
+        <div class="nav-links">
+            <a href="#page-one">Home</a>
+            <a href="#page-two">Skills</a>
+            <a href="#page-three">Contact</a>
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    
+    <div id="content-container">
+
+        <section class="page-section" id="page-one">
+            <div class="hero-image">
+                <img src="pic.jpeg" alt="Arsalan Portfolio Image 1">
+            </div>
+
+            <div class="hero-content">
+                <div class="heading-wrapper">
+                    <h1>My</h1>
+                    <div class="line"></div>
+                </div>
+                <h1 style="margin-top: -30px;">Portfolio</h1>
+                <p>
+               Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellat, perspiciatis!
+                <div class="cta-group">
+                    <a href="#page-two" class="btn-explore">Explore Now</a>
+                    <a href="#" class="btn-play">
+                        <span class="play-icon"></span>
+                        Play Reel
+                    </a>
+                </div>
+            </div>
+            <div class="page-indicator">Page | 01</div>
+        </section>
+
+        <section class="page-section" id="page-two">
+            <div class="hero-image">
+                <img src="pic2.jpg" alt="Project Showcase Image">
+            </div>
+
+            <div class="hero-content">
+                <div class="heading-wrapper">
+                    <h1>My</h1>
+                    <div class="line"></div>
+                </div>
+                <h1 style="margin-top: -30px;">Projects</h1>
+                <p>
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eligendi, totam.
+                <div class="cta-group">
+                    <a href="#" class="btn-explore">View Case Studies</a>
+                    <a href="#" class="btn-play">
+                        <span class="play-icon"></span>
+                        Client Feedback
+                    </a>
+                </div>
+            </div>
+            <div class="page-indicator">Page | 02</div>
+        </section>
+
+        <section class="page-section" id="page-three">
+            <div class="hero-image">
+                <img src="pic3.webp" alt="About Me Image">
+            </div>
+
+            <div class="hero-content">
+                <div class="heading-wrapper">
+                    <h1>Let's</h1>
+                    <div class="line"></div>
+                </div>
+                <h1 style="margin-top: -30px;">Connect</h1>
+                <p>
+                   Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem inventore facere fuga.
+                </p>
+                <div class="cta-group">
+                    <a href="#" class="btn-explore">Send Email</a>
+                    <a href="#" class="btn-play">
+                        <span class="play-icon"></span>
+                        LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+            <div class="page-indicator">Page | 03</div>
+        </section>
+        
+    </div>
+
+</body>
+</html>
